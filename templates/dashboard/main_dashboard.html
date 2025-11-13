@@ -1,0 +1,235 @@
+{% extends "sapius_base.html" %} {% block main_content %}
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<!-- Welcome Header -->
+<div id="welcome-header" class="mb-8">
+    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">Welcome back, Dr. Wilson</h1>
+                <p class="text-gray-600">Here's your healthcare dashboard overview</p>
+            </div>
+            <div class="bg-blue-50 rounded-lg p-4">
+                <div class="text-sm text-gray-600">Last diagnostic run</div>
+                <div class="text-lg font-semibold text-primary">2 days ago</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add shortcuts-->
+
+<section class="mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="widget flex flex-col items-center justify-center text-center cursor-pointer">
+        <div class="bg-blue-100 p-4 rounded-xl mb-3">
+            <span class="material-icons text-blue-500" style="font-size: 32px">videocam</span>
+        </div>
+        <p class="font-semibold text-gray-800">Telehealth</p>
+        <p class="text-sm text-gray-500">Start Video Call</p>
+    </div>
+    <div class="widget flex flex-col items-center justify-center text-center cursor-pointer">
+        <div class="bg-purple-100 p-4 rounded-xl mb-3">
+            <span class="material-icons text-purple-500" style="font-size: 32px">groups</span>
+        </div>
+        <p class="font-semibold text-gray-800">Find Doctors</p>
+        <p class="text-sm text-gray-500">Search Specialists</p>
+    </div>
+    <div class="widget flex flex-col items-center justify-center text-center cursor-pointer">
+        <div class="bg-green-100 p-4 rounded-xl mb-3">
+            <span class="material-icons text-green-500" style="font-size: 32px">add_alert</span>
+        </div>
+        <p class="font-semibold text-gray-800">New Alert</p>
+        <p class="text-sm text-gray-500">Create Patient Alert</p>
+    </div>
+    <div class="widget flex flex-col items-center justify-center text-center cursor-pointer">
+        <div class="bg-red-100 p-4 rounded-xl mb-3">
+            <span class="material-icons text-red-500" style="font-size: 32px">schedule</span>
+        </div>
+        <p class="font-semibold text-gray-800">Schedule</p>
+        <p class="text-sm text-gray-500">New Appointment</p>
+    </div>
+</section>
+
+<!-- Dashboard Cards -->
+<div id="dashboard-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+    <!-- Diagnostic Bot Card -->
+    <div id="diagnostic-card" class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center">
+                <div class="bg-primary bg-opacity-10 rounded-lg p-3 mr-3">
+                    <i class="fas fa-stethoscope text-primary text-xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">Diagnostic Bot</h3>
+            </div>
+        </div>
+        <div class="space-y-3 mb-6">
+            <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                <span class="text-sm text-gray-600">Suspected Flu</span>
+                <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Pending</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                <span class="text-sm text-gray-600">Migraines</span>
+                <span class="px-2 py-1 bg-success bg-opacity-10 text-success text-xs rounded-full">Completed</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+                <span class="text-sm text-gray-600">Fatigue Analysis</span>
+                <span class="px-2 py-1 bg-success bg-opacity-10 text-success text-xs rounded-full">Completed</span>
+            </div>
+        </div>
+        <button class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+            Run New Diagnostic
+        </button>
+    </div>
+
+    <!-- Care Plan Card -->
+    <div id="care-plan-card" class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center">
+                <div class="bg-success bg-opacity-10 rounded-lg p-3 mr-3">
+                    <i class="fas fa-clipboard-list text-success text-xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">Care Plan</h3>
+            </div>
+        </div>
+        <div class="space-y-4 mb-6">
+            <div class="border border-gray-200 rounded-lg p-3">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-900">Diabetes Management</span>
+                    <span class="text-xs text-gray-500">60%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-success h-2 rounded-full" style="width: 60%"></div>
+                </div>
+            </div>
+            <div class="border border-gray-200 rounded-lg p-3">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-gray-900">Hypertension Plan</span>
+                    <span class="text-xs text-gray-500">85%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-success h-2 rounded-full" style="width: 85%"></div>
+                </div>
+            </div>
+        </div>
+        <button class="w-full bg-success text-white py-3 rounded-lg font-medium hover:bg-green-700 transition-colors">
+            Create New Care Plan
+        </button>
+    </div>
+
+    <!-- Treatment Plan Card -->
+    <div id="treatment-plan-card" class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center">
+                <div class="bg-purple-100 rounded-lg p-3 mr-3">
+                    <i class="fas fa-pills text-purple-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">Treatment Plan</h3>
+            </div>
+        </div>
+        <div class="space-y-3 mb-6">
+            <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                <span class="text-sm text-gray-600">Metformin 500mg</span>
+                <span class="px-2 py-1 bg-success bg-opacity-10 text-success text-xs rounded-full">Ongoing</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                <span class="text-sm text-gray-600">Lisinopril 10mg</span>
+                <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">Completed</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+                <span class="text-sm text-gray-600">Vitamin D3</span>
+                <span class="px-2 py-1 bg-danger bg-opacity-10 text-danger text-xs rounded-full">Missed</span>
+            </div>
+        </div>
+        <button
+            class="w-full bg-purple-600 text-white py-3 rounded-lg font-medium hover:bg-purple-700 transition-colors"
+        >
+            Update Treatment Plan
+        </button>
+    </div>
+</div>
+
+<!-- Analytics Section -->
+<div id="analytics-section" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Weekly Diagnostics Chart -->
+    <div id="weekly-chart-card" class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Weekly Diagnostics</h3>
+        <div id="weekly-chart" class="h-64"></div>
+    </div>
+    <!-- Care vs Treatment Plans -->
+    <div id="plans-chart-card" class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Active Plans Overview</h3>
+        <div id="plans-chart" class="h-64"></div>
+    </div>
+</div>
+
+<script>
+    // Weekly Diagnostics Bar Chart
+    Highcharts.chart("weekly-chart", {
+        chart: {
+            type: "column",
+            backgroundColor: "transparent",
+        },
+        title: { text: null },
+        credits: { enabled: false },
+        xAxis: {
+            categories: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            gridLineWidth: 0,
+        },
+        yAxis: {
+            title: { text: "Diagnostics Run" },
+            gridLineWidth: 1,
+            gridLineColor: "#f3f4f6",
+        },
+        series: [
+            {
+                name: "Diagnostics",
+                data: [12, 8, 15, 10, 18, 6, 4],
+                color: "#2563EB",
+                showInLegend: false,
+            },
+        ],
+        plotOptions: {
+            column: {
+                borderRadius: 4,
+                pointPadding: 0.1,
+            },
+        },
+    });
+
+    // Care vs Treatment Plans Pie Chart
+    Highcharts.chart("plans-chart", {
+        chart: {
+            type: "pie",
+            backgroundColor: "transparent",
+        },
+        title: { text: null },
+        credits: { enabled: false },
+        series: [
+            {
+                name: "Plans",
+                data: [
+                    { name: "Care Plans", y: 8, color: "#10B981" },
+                    { name: "Treatment Plans", y: 12, color: "#8B5CF6" },
+                    { name: "Completed", y: 15, color: "#6B7280" },
+                ],
+                innerSize: "60%",
+            },
+        ],
+        plotOptions: {
+            pie: {
+                dataLabels: {
+                    enabled: true,
+                    format: "{point.name}: {point.y}",
+                },
+            },
+        },
+    });
+
+    // Notifications dropdown
+    document.getElementById("notifications-btn").addEventListener("click", function () {
+        alert("Notifications: 3 new diagnostic results available");
+    });
+</script>
+
+{% endblock %}

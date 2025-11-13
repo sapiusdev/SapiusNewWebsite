@@ -1,0 +1,369 @@
+{% extends "sapius_base.html" %}
+{% load static %}
+
+{% block title %}Upload Medical Guidelines / Reference Research – Sapius Diagnostic Bot{% endblock %}
+
+{% block main_content %}
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Page Header -->
+    <section class="mb-8">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-blue-500 bg-opacity-10 rounded-full flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-file-medical text-blue-500 text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Upload Medical Guidelines / Reference Research</h2>
+                    <p class="text-gray-500">Enhance AI diagnosis with evidence-based medical references</p>
+                </div>
+            </div>
+            <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-4">
+                <div class="flex">
+                    <i class="fa-solid fa-shield-halved text-blue-500 mr-3 mt-0.5"></i>
+                    <p class="text-sm text-blue-800">Uploaded content is processed securely and stored privately unless marked public. All documents undergo validation before integration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <!-- Left Column - Upload & Metadata -->
+        <div class="xl:col-span-2 space-y-8">
+
+            <!-- Guideline Upload Panel -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Upload Documents</h3>
+                <div id="drop-zone" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors cursor-pointer">
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-cloud-arrow-up text-4xl text-gray-400 mb-4"></i>
+                        <h4 class="text-lg font-medium text-gray-700 mb-2">Drop files here or click to browse</h4>
+                        <p class="text-sm text-gray-500 mb-4">Support: PDF, DOC, DOCX, TXT, JSON, CSV (Max 10MB each)</p>
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fa-solid fa-folder-open mr-2"></i>
+                            Browse Files
+                        </button>
+                    </div>
+                </div>
+                <!-- Uploaded Files List -->
+                <div class="mt-6">
+                    <h4 class="font-medium text-gray-900 mb-3">Uploaded Files</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-file-pdf text-red-500 mr-3"></i>
+                                <div>
+                                    <span class="font-medium text-gray-900">WHO_COVID_Guidelines_2024.pdf</span>
+                                    <p class="text-sm text-gray-500">2.4 MB</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Processed</span>
+                                <button class="text-red-500 hover:text-red-700">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-file-lines text-blue-500 mr-3"></i>
+                                <div>
+                                    <span class="font-medium text-gray-900">SNOMED_Cardiology_Codes.json</span>
+                                    <p class="text-sm text-gray-500">856 KB</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Processing</span>
+                                <button class="text-red-500 hover:text-red-700">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Document Metadata -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Document Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                        <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Document title">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Source/Authority</label>
+                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option>Select source</option>
+                            <option>WHO</option>
+                            <option>CDC</option>
+                            <option>SNOMED CT</option>
+                            <option>PubMed</option>
+                            <option>NICE</option>
+                            <option>FDA</option>
+                            <option>Custom/Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Publication Year</label>
+                        <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-blue-500 focus:border-blue-500" placeholder="2024" min="1900" max="2024">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Medical Specialty</label>
+                        <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option>Select specialty</option>
+                            <option>General Medicine</option>
+                            <option>Cardiology</option>
+                            <option>Oncology</option>
+                            <option>Neurology</option>
+                            <option>Psychiatry</option>
+                            <option>Emergency Medicine</option>
+                            <option>Pediatrics</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tags/Keywords</label>
+                        <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter keywords separated by commas">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Summary/Notes (Optional)</label>
+                        <textarea rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Brief summary or notes about this document"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview & Extracted Data -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Document Preview &amp; Extracted Data</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium text-gray-900 mb-3">Document Preview</h4>
+                        <div class="bg-gray-50 rounded-lg p-4 h-48 overflow-y-auto">
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                "1. Introduction: This guideline provides evidence-based recommendations for the diagnosis and treatment of acute coronary syndrome (ACS) in emergency department settings. The recommendations are based on systematic review of current literature and expert consensus..."
+                            </p>
+                            <p class="text-sm text-gray-500 mt-2 italic">Preview of first 200 characters...</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-900 mb-3">Extracted Medical Data</h4>
+                        <div class="bg-green-50 rounded-lg p-4 h-48 overflow-y-auto">
+                            <div class="space-y-2">
+                                <div class="flex items-center text-sm">
+                                    <i class="fa-solid fa-circle-check text-green-500 mr-2"></i>
+                                    <span>Found 12 diagnosis codes</span>
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <i class="fa-solid fa-circle-check text-green-500 mr-2"></i>
+                                    <span>Identified 8 treatment protocols</span>
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <i class="fa-solid fa-circle-check text-green-500 mr-2"></i>
+                                    <span>Extracted 15 medication references</span>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-4">
+                                    Auto-parsed content ready for AI integration
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex space-x-4">
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fa-solid fa-pen-to-square mr-2"></i>
+                        Edit Extracted Data
+                    </button>
+                    <button class="border border-blue-600 text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-600 hover:text-white transition-colors">
+                        <i class="fa-solid fa-robot mr-2"></i>
+                        Assign to AI Model
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column - Integration & History -->
+        <div class="space-y-8">
+
+            <!-- Reference Integration Panel -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Integration Settings</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="include-diagnosis" class="form-checkbox h-5 w-5 text-blue-600 focus:ring-blue-600 rounded">
+                        <label for="include-diagnosis" class="ml-3 text-sm text-gray-700">Include in future diagnosis prompts</label>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-700">Document Visibility</span>
+                        <div class="flex items-center">
+                            <span class="text-sm text-gray-500 mr-2">Private</span>
+                            <button class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2">
+                                <span class="inline-block h-4 w-4 transform rounded-full bg-white shadow-lg transition-transform translate-x-1"></span>
+                            </button>
+                            <span class="text-sm text-gray-500 ml-2">Public</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 space-y-3">
+                    <button class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors font-medium">
+                        <i class="fa-solid fa-flask mr-2"></i>
+                        Run Test Diagnosis
+                    </button>
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        <i class="fa-solid fa-upload mr-2"></i>
+                        Process &amp; Integrate
+                    </button>
+                </div>
+                <div class="mt-6 bg-green-100 border border-green-200 rounded-lg p-3">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-circle-check text-green-600 mr-2"></i>
+                        <span class="text-sm text-green-800 font-medium">Successfully ingested 3 conditions from uploaded file</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Upload Statistics</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">Total Documents</span>
+                        <span class="font-semibold text-gray-900">24</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">Active Guidelines</span>
+                        <span class="font-semibold text-green-500">18</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">Processing</span>
+                        <span class="font-semibold text-yellow-600">3</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-600">Used in Diagnosis</span>
+                        <span class="font-semibold text-blue-600">156 times</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- History of Uploaded Documents -->
+    <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mt-8">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-lg font-semibold text-gray-900">Document History</h3>
+            <div class="flex space-x-2">
+                <button class="text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-filter mr-1"></i>
+                    Filter
+                </button>
+                <button class="text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-download mr-1"></i>
+                    Export
+                </button>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-sm">
+                <thead>
+                    <tr class="border-b border-gray-200">
+                        <th class="text-left py-3 px-4 font-medium text-gray-900">Document Title</th>
+                        <th class="text-left py-3 px-4 font-medium text-gray-900">Source</th>
+                        <th class="text-left py-3 px-4 font-medium text-gray-900">Status</th>
+                        <th class="text-left py-3 px-4 font-medium text-gray-900">Date Uploaded</th>
+                        <th class="text-left py-3 px-4 font-medium text-gray-900">Usage</th>
+                        <th class="text-left py-3 px-4 font-medium text-gray-900">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="py-3 px-4">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-file-pdf text-red-500 mr-2"></i>
+                                <span class="font-medium">WHO COVID Guidelines 2024</span>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4">WHO</td>
+                        <td class="py-3 px-4">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Active</span>
+                        </td>
+                        <td class="py-3 px-4 text-gray-600">Oct 20, 2024</td>
+                        <td class="py-3 px-4">
+                            <span class="text-green-600 font-medium">23 diagnoses</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <div class="flex space-x-2">
+                                <button class="text-blue-600 hover:text-blue-700">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button class="text-yellow-600 hover:text-yellow-700">
+                                    <i class="fa-solid fa-pause"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="py-3 px-4">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-file-lines text-blue-500 mr-2"></i>
+                                <span class="font-medium">SNOMED Cardiology Codes</span>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4">SNOMED CT</td>
+                        <td class="py-3 px-4">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Processing</span>
+                        </td>
+                        <td class="py-3 px-4 text-gray-600">Oct 23, 2024</td>
+                        <td class="py-3 px-4">
+                            <span class="text-gray-400">Pending</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 cursor-not-allowed">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button class="text-gray-400 cursor-not-allowed">
+                                    <i class="fa-solid fa-pause"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script>
+    // File upload simulation
+    document.getElementById('drop-zone').addEventListener('click', function() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.multiple = true;
+        input.accept = '.pdf,.doc,.docx,.txt,.json,.csv';
+        input.click();
+    });
+
+    // Toggle switch functionality
+    document.querySelectorAll('button[class*="inline-flex"]').forEach(button => {
+        button.addEventListener('click', function() {
+            const span = this.querySelector('span');
+            if (span.classList.contains('translate-x-1')) {
+                span.classList.remove('translate-x-1');
+                span.classList.add('translate-x-6');
+                this.classList.remove('bg-gray-200');
+                this.classList.add('bg-blue-600');
+            } else {
+                span.classList.remove('translate-x-6');
+                span.classList.add('translate-x-1');
+                this.classList.remove('bg-blue-600');
+                this.classList.add('bg-gray-200');
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,464 @@
+{% extends "sapius_base.html" %}
+{% load static %}
+
+{% block title %}Patient Evaluation – Sapius Diagnostic Bot{% endblock %}
+
+{% block extra_css %}
+<style>
+    ::-webkit-scrollbar { display: none; }
+    .step-section { display: none; }
+    .step-section.active { display: block; }
+    .step-circle { transition: all 0.2s; }
+</style>
+{% endblock %}
+
+{% block main_content %}
+<!-- Screen Title -->
+<header class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <h1 class="text-3xl font-bold text-blue-700 flex items-center gap-2">
+        <span aria-label="Patient Evaluation" class="mr-2">Patient Evaluation</span>
+        <span class="text-base text-gray-400">– Sapius Diagnostic Bot</span>
+    </h1>
+    <p class="mt-2 text-gray-600 text-base">Please complete each section to receive your AI-powered diagnosis and recommendations.</p>
+</header>
+
+<!-- Progress Stepper -->
+<nav aria-label="Form Steps" id="progress-stepper" class="bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <ol class="flex items-center justify-between">
+            <li class="flex items-center step-indicator" data-step="1">
+                <div class="step-circle w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-semibold">1</div>
+                <span class="ml-3 step-label text-blue-500 font-medium hidden sm:inline">Patient Info</span>
+            </li>
+            <li class="flex-1 h-0.5 bg-gray-200 mx-2 sm:mx-4">
+                <div class="step-progress h-full bg-blue-500 transition-all duration-300" style="width: 0%"></div>
+            </li>
+            <li class="flex items-center step-indicator" data-step="2">
+                <div class="step-circle w-8 h-8 bg-gray-200 text-gray-500 rounded-full flex items-center justify-center text-sm font-semibold">2</div>
+                <span class="ml-3 step-label text-gray-500 font-medium hidden sm:inline">Symptoms</span>
+            </li>
+            <li class="flex-1 h-0.5 bg-gray-200 mx-2 sm:mx-4"></li>
+            <li class="flex items-center step-indicator" data-step="3">
+                <div class="step-circle w-8 h-8 bg-gray-200 text-gray-500 rounded-full flex items-center justify-center text-sm font-semibold">3</div>
+                <span class="ml-3 step-label text-gray-500 font-medium hidden sm:inline">Assessment</span>
+            </li>
+            <li class="flex-1 h-0.5 bg-gray-200 mx-2 sm:mx-4"></li>
+            <li class="flex items-center step-indicator" data-step="4">
+                <div class="step-circle w-8 h-8 bg-gray-200 text-gray-500 rounded-full flex items-center justify-center text-sm font-semibold">4</div>
+                <span class="ml-3 step-label text-gray-500 font-medium hidden sm:inline">Results</span>
+            </li>
+        </ol>
+    </div>
+</nav>
+
+<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <form id="diagnosis-form" method="post" enctype="multipart/form-data" aria-label="Patient Evaluation Form">
+        {% csrf_token %}
+
+        <!-- Step 1: Patient Info -->
+        <section id="step-1" class="step-section active" aria-labelledby="step1-title">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+                <div class="flex items-center mb-6">
+                    <span class="w-10 h-10 bg-blue-500 bg-opacity-10 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-blue-500" aria-hidden="true"></i>
+                    </span>
+                    <h2 id="step1-title" class="text-2xl font-bold text-gray-900">Patient Information</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <label for="full_name" class="block text-sm font-medium text-gray-700 mb-2">Full Name <span class="text-red-500">*</span></label>
+                        <input type="text" id="full_name" name="full_name" required class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your full name" aria-required="true">
+                    </div>
+                    <div>
+                        <label for="dob" class="block text-sm font-medium text-gray-700 mb-2">Date of Birth <span class="text-red-500">*</span></label>
+                        <input type="date" id="dob" name="dob" required class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" aria-required="true">
+                    </div>
+                    <div>
+                        <fieldset>
+                            <legend class="block text-sm font-medium text-gray-700 mb-2">Gender <span class="text-red-500">*</span></legend>
+                            <div class="flex space-x-4" role="radiogroup" aria-required="true">
+                                <label class="flex items-center">
+                                    <input type="radio" name="gender" value="male" required class="form-radio text-blue-500 focus:ring-blue-500">
+                                    <span class="ml-2 text-gray-700">Male</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="gender" value="female" class="form-radio text-blue-500 focus:ring-blue-500">
+                                    <span class="ml-2 text-gray-700">Female</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="gender" value="other" class="form-radio text-blue-500 focus:ring-blue-500">
+                                    <span class="ml-2 text-gray-700">Other</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your.email@example.com">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label for="medical_history" class="block text-sm font-medium text-gray-700 mb-2">Medical History</label>
+                        <textarea id="medical_history" name="medical_history" rows="4" class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Any relevant medical history, allergies, medications..."></textarea>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label for="reports" class="block text-sm font-medium text-gray-700 mb-2">Upload Previous Reports</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-500 transition-colors cursor-pointer" onclick="document.getElementById('reports').click()" aria-label="Upload Previous Reports">
+                            <i class="fas fa-file-upload text-3xl text-gray-400 mb-4" aria-hidden="true"></i>
+                            <p class="text-gray-600 mb-2">Drag and drop files here, or click to browse</p>
+                            <input type="file" id="reports" name="reports" multiple accept=".pdf,.jpg,.jpeg,.png" class="hidden">
+                            <button type="button" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">Choose Files</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Symptoms -->
+        <section id="step-2" class="step-section" aria-labelledby="step2-title">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+                <div class="flex items-center mb-6">
+                    <span class="w-10 h-10 bg-green-500 bg-opacity-10 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-heart-pulse text-green-500" aria-hidden="true"></i>
+                    </span>
+                    <h2 id="step2-title" class="text-2xl font-bold text-gray-900">Symptoms</h2>
+                </div>
+                <div id="symptoms-list" class="space-y-6">
+                    <div class="symptom-item border border-gray-200 rounded-lg p-4">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div>
+                                <label for="symptom-0" class="block text-sm font-medium text-gray-700 mb-2">Symptom <span class="text-red-500">*</span></label>
+                                <select id="symptom-0" name="symptom[]" required class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Select a symptom</option>
+                                    <option value="headache">🧠 Headache</option>
+                                    <option value="fever">🌡️ Fever</option>
+                                    <option value="cough">🤧 Cough</option>
+                                    <option value="fatigue">😴 Fatigue</option>
+                                    <option value="nausea">🤢 Nausea</option>
+                                    <option value="chest_pain">❤️ Chest Pain</option>
+                                    <option value="shortness_breath">💨 Shortness of Breath</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="onset_date-0" class="block text-sm font-medium text-gray-700 mb-2">Date of Onset</label>
+                                <input type="date" id="onset_date-0" name="onset_date[]" class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label for="severity-0" class="block text-sm font-medium text-gray-700 mb-2">Severity</label>
+                                <select id="severity-0" name="severity[]" class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="mild">Mild</option>
+                                    <option value="moderate">Moderate</option>
+                                    <option value="severe">Severe</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button type="button" class="remove-symptom text-red-500 hover:text-red-700 transition-colors" aria-label="Remove Symptom">
+                                    <i class="fas fa-trash-can"></i> Remove
+                                </button>
+                            </div>
+                            <div class="lg:col-span-2">
+                                <label for="symptom_notes-0" class="block text-sm font-medium text-gray-700 mb-2">Additional Notes</label>
+                                <textarea id="symptom_notes-0" name="symptom_notes[]" rows="3" class="form-control w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Describe the symptom in detail..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="add-symptom" class="mt-4 flex items-center text-blue-500 hover:text-blue-600 transition-colors" aria-label="Add Another Symptom">
+                    <i class="fas fa-circle-plus mr-2"></i>
+                    Add Another Symptom
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 3: Assessment -->
+        <section id="step-3" class="step-section" aria-labelledby="step3-title">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+                <div class="flex items-center mb-6">
+                    <span class="w-10 h-10 bg-purple-500 bg-opacity-10 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-clipboard-list text-purple-500" aria-hidden="true"></i>
+                    </span>
+                    <h2 id="step3-title" class="text-2xl font-bold text-gray-900">Assessment Questions</h2>
+                </div>
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg">
+                        <button type="button" class="accordion-button w-full px-4 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" aria-expanded="false">
+                            <span class="font-medium text-gray-900">Do you have any fever?</span>
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </button>
+                        <div class="accordion-content px-4 pb-4 hidden">
+                            <div class="flex space-x-4">
+                                <label class="flex items-center">
+                                    <input type="radio" name="fever" value="yes" class="form-radio text-blue-500 focus:ring-blue-500">
+                                    <span class="ml-2 text-gray-700">Yes</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="fever" value="no" class="form-radio text-blue-500 focus:ring-blue-500">
+                                    <span class="ml-2 text-gray-700">No</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg">
+                        <button type="button" class="accordion-button w-full px-4 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" aria-expanded="false">
+                            <span class="font-medium text-gray-900">Rate your pain level (1-10)</span>
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </button>
+                        <div class="accordion-content px-4 pb-4 hidden">
+                            <input type="range" name="pain_level" min="1" max="10" value="5" class="form-range w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-sm text-gray-500 mt-2">
+                                <span>1 (Mild)</span>
+                                <span id="pain-value" class="font-semibold text-blue-500">5</span>
+                                <span>10 (Severe)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg">
+                        <button type="button" class="accordion-button w-full px-4 py-4 text-left flex items-center justify-between hover:bg-gray-50 transition-colors" aria-expanded="false">
+                            <span class="font-medium text-gray-900">Upload related image (optional)</span>
+                            <i class="fas fa-camera text-gray-400"></i>
+                        </button>
+                        <div class="accordion-content px-4 pb-4 hidden">
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center cursor-pointer" onclick="document.getElementById('assessment_image').click()" aria-label="Upload Assessment Image">
+                                <i class="fas fa-camera text-2xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 text-sm">Take a photo or upload an image</p>
+                                <input type="file" id="assessment_image" name="assessment_image" accept="image/*" class="hidden">
+                                <button type="button" class="mt-2 bg-gray-100 text-gray-700 px-3 py-1 rounded text-sm hover:bg-gray-200 transition-colors">Choose Image</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Results -->
+        <section id="step-4" class="step-section" aria-labelledby="step4-title">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+                <div class="flex items-center mb-6">
+                    <span class="w-10 h-10 bg-green-500 bg-opacity-10 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-chart-line text-green-500" aria-hidden="true"></i>
+                    </span>
+                    <h2 id="step4-title" class="text-2xl font-bold text-gray-900">AI Diagnosis Results</h2>
+                </div>
+                <!-- Loading State -->
+                <div id="loading-results" class="text-center py-12">
+                    <i class="fas fa-spinner fa-spin text-4xl text-blue-500 mb-4"></i>
+                    <p class="text-gray-600 text-lg">Analyzing your symptoms...</p>
+                    <p class="text-gray-500 text-sm mt-2">This may take a few moments</p>
+                </div>
+                <!-- Results Content -->
+                <div id="results-content" class="hidden">
+                    <!-- AI Diagnosis Card -->
+                    <div class="bg-gradient-to-r from-blue-500 to-green-500 rounded-lg p-6 text-white mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Primary Diagnosis</h3>
+                            <div class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">
+                                Confidence: <span id="confidence-score">--</span>%
+                            </div>
+                        </div>
+                        <h4 id="diagnosis-name" class="text-2xl font-bold mb-2">--</h4>
+                        <p id="diagnosis-description" class="text-blue-100 mb-4">--</p>
+                        <div class="text-sm text-blue-100">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span id="diagnosis-timestamp">--</span>
+                        </div>
+                    </div>
+                    <!-- Treatment Recommendations -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Recommended Treatments</h3>
+                        <div id="treatment-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Treatment cards will be populated dynamically -->
+                        </div>
+                    </div>
+                    <!-- Warning Card -->
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-triangle-exclamation text-red-500 mr-3"></i>
+                            <h4 class="font-semibold text-red-700">Seek Emergency Care If:</h4>
+                        </div>
+                        <ul id="warning-list" class="text-red-700 text-sm space-y-1">
+                            <!-- Warning items will be populated dynamically -->
+                        </ul>
+                    </div>
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button type="button" id="download-pdf" class="flex-1 bg-blue-500 text-white py-3 px-6 rounded-lg hover:bg-blue-600 transition-colors font-semibold">
+                            <i class="fas fa-download mr-2"></i>
+                            Download PDF Report
+                        </button>
+                        <button type="button" onclick="window.print()" class="flex-1 border border-blue-500 text-blue-500 py-3 px-6 rounded-lg hover:bg-blue-500 hover:text-white transition-colors font-semibold">
+                            <i class="fas fa-print mr-2"></i>
+                            Print Report
+                        </button>
+                        <a href="#" onclick="location.reload()" class="flex-1 bg-green-500 text-white py-3 px-6 rounded-lg hover:bg-green-600 transition-colors font-semibold text-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            New Assessment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center mt-8 mb-20 md:mb-8">
+            <button type="button" id="prev-btn" class="hidden bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 font-semibold">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Previous
+            </button>
+            <div class="flex-1"></div>
+            <button type="button" id="next-btn" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 font-semibold">
+                Continue
+                <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </form>
+</main>
+
+<!-- Sticky Bottom Button (Mobile) -->
+<div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 md:hidden z-50 shadow-lg">
+    <div class="flex gap-3">
+        <button type="button" id="mobile-prev-btn" class="hidden bg-gray-200 text-gray-700 px-4 py-3 rounded-lg font-semibold">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <button type="button" id="mobile-next-btn" class="flex-1 bg-blue-500 text-white py-3 rounded-lg font-semibold">
+            Continue
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    function showStep(step) {
+        document.querySelectorAll('.step-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        const activeSection = document.getElementById(`step-${step}`);
+        if (activeSection) activeSection.classList.add('active');
+        updateStepper(step);
+        updateNavigationButtons(step);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStepper(step) {
+        const stepIndicators = document.querySelectorAll('.step-indicator');
+        const progressBar = document.querySelector('.step-progress');
+        stepIndicators.forEach((indicator, idx) => {
+            const stepNum = idx + 1;
+            const circle = indicator.querySelector('.step-circle');
+            const label = indicator.querySelector('.step-label');
+            if (stepNum < step) {
+                circle.classList.remove('bg-gray-200', 'text-gray-500', 'bg-blue-500');
+                circle.classList.add('bg-green-500', 'text-white');
+                label.classList.remove('text-gray-500', 'text-blue-500');
+                label.classList.add('text-green-500');
+                circle.innerHTML = '<i class="fas fa-check"></i>';
+            } else if (stepNum === step) {
+                circle.classList.remove('bg-gray-200', 'text-gray-500', 'bg-green-500');
+                circle.classList.add('bg-blue-500', 'text-white');
+                label.classList.remove('text-gray-500', 'text-green-500');
+                label.classList.add('text-blue-500');
+                circle.textContent = stepNum;
+            } else {
+                circle.classList.remove('bg-blue-500', 'text-white', 'bg-green-500');
+                circle.classList.add('bg-gray-200', 'text-gray-500');
+                label.classList.remove('text-blue-500', 'text-green-500');
+                label.classList.add('text-gray-500');
+                circle.textContent = stepNum;
+            }
+        });
+        const progress = ((step - 1) / (totalSteps - 1)) * 100;
+        progressBar.style.width = `${progress}%`;
+    }
+
+    function updateNavigationButtons(step) {
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const mobilePrevBtn = document.getElementById('mobile-prev-btn');
+        const mobileNextBtn = document.getElementById('mobile-next-btn');
+        prevBtn.classList.toggle('hidden', step === 1);
+        mobilePrevBtn.classList.toggle('hidden', step === 1);
+        nextBtn.classList.toggle('hidden', step === totalSteps);
+        mobileNextBtn.classList.toggle('hidden', step === totalSteps);
+        if (nextBtn && step === totalSteps - 1) nextBtn.innerHTML = 'Complete Assessment <i class="fas fa-check ml-2"></i>';
+        else if (nextBtn) nextBtn.innerHTML = 'Continue <i class="fas fa-arrow-right ml-2"></i>';
+        if (mobileNextBtn && step === totalSteps - 1) mobileNextBtn.innerHTML = 'Complete Assessment';
+        else if (mobileNextBtn) mobileNextBtn.innerHTML = 'Continue';
+    }
+
+    function validateStep(step) {
+        const stepElement = document.getElementById(`step-${step}`);
+        const requiredInputs = stepElement.querySelectorAll('[required]');
+        for (let input of requiredInputs) {
+            if (input.type === 'radio') {
+                const radios = stepElement.querySelectorAll(`input[name="${input.name}"]`);
+                if (![...radios].some(radio => radio.checked)) {
+                    alert('Please select an option for: ' + input.name);
+                    return false;
+                }
+            } else if (!input.value) {
+                input.focus();
+                alert('Please fill in all required fields');
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function handleNext() {
+        if (currentStep < totalSteps - 1) {
+            if (validateStep(currentStep)) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        } else if (currentStep === totalSteps - 1) {
+            // Submit assessment (simulate loading)
+            currentStep++;
+            showStep(currentStep);
+            document.getElementById('loading-results').classList.remove('hidden');
+            document.getElementById('results-content').classList.add('hidden');
+            setTimeout(function() {
+                document.getElementById('loading-results').classList.add('hidden');
+                document.getElementById('results-content').classList.remove('hidden');
+            }, 2000);
+        }
+    }
+
+    function handlePrev() {
+        if (currentStep > 1) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    }
+
+    document.getElementById('next-btn').addEventListener('click', handleNext);
+    document.getElementById('mobile-next-btn').addEventListener('click', handleNext);
+    document.getElementById('prev-btn').addEventListener('click', handlePrev);
+    document.getElementById('mobile-prev-btn').addEventListener('click', handlePrev);
+
+    // Accordion functionality (optional)
+    document.querySelectorAll('.accordion-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('i');
+            content.classList.toggle('hidden');
+            if (content.classList.contains('hidden')) {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        });
+    });
+
+    showStep(currentStep);
+});
+</script>
+{% endblock %}

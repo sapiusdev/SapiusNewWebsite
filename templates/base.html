@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" class="font-inter">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}Sapius{% endblock %}</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            inter: ["Inter", "sans-serif"],
+                        },
+                        colors: {
+                            "brand-purple": "#6366f1",
+                            "brand-blue": "#3b82f6",
+                        },
+                    },
+                },
+            };
+        </script>
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"
+        />
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"
+            crossorigin="anonymous"
+        ></script>
+        {% block head %}{% endblock %}
+    </head>
+    <body class="bg-gray-50 h-[100vh] font-inter">
+        {% block content %}{% endblock %} {% block scripts %}{% endblock %}
+    </body>
+</html>

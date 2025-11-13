@@ -1,0 +1,44 @@
+<!-- Sidebar -->
+<aside id="sidebar" class="w-64 bg-white border-r border-gray-200 fixed h-full overflow-y-auto">
+    <div class="p-6">
+        <nav class="space-y-2">
+            <a
+                href="{% url 'dashboard' %}"
+                class="flex items-center px-4 py-3 text-primary bg-blue-50 rounded-lg font-medium cursor-pointer"
+                id="nav-dashboard"
+            >
+                <i class="fas fa-home mr-3"></i>
+                Dashboard
+            </a>
+
+            <a
+                href="{% url 'diagnosis' %}"
+                class="flex items-center px-4 py-3 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+                id="nav-diagnosis"
+            >
+                <i class="fas fa-stethoscope mr-3"></i>
+                Diagnosis
+            </a>
+
+
+              <a
+                href="{% url 'full_diagnosis' %}"
+                class="flex items-center px-4 py-3 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+                id="nav-full-diagnosis"
+            >
+                <i class="fas fa-chart-pie mr-3"></i>
+                Analysis
+            </a>
+
+
+             <a
+                href="{% url 'guidelines' %}"
+                class="flex items-center px-4 py-3 text-gray-700 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+                id="nav-guidelines"
+            >
+                <i class="fas fa-book mr-3"></i>
+                Guidelines
+            </a>
+        </nav>
+    </div>
+</aside>
